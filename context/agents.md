@@ -55,7 +55,8 @@ reason to pick a rung.
 
 # Delegation
 
-`orchestrator` is read-only — edit and shell denied — and allowlists `explore`,
+`orchestrator` is read-only — edit denied, shell denied except allowlisted
+read-only git (`status`/`diff`/`show`/`log`) — and allowlists `explore`,
 `general`, `oracle`, `designer`, `observer`. `build` and `plan` are native
 *primaries*; a subagent runs only in a child session, so they are not delegation
 targets (ADR 0004).

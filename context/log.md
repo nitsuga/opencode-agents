@@ -12,6 +12,10 @@
   Historical entries here and ADR 0004 were left as-is — they describe the
   roster at the time they were written.
 
+* Gave `orchestrator` an allowlisted read-only git shell in
+  `agents/orchestrator.md` (`git status`/`diff`/`show`/`log`, bare and
+  with-args); commits and pushes still route through `general`.
+
 ## 2026-11-12
 
 * Doc drift sweep after the rename and the roster consolidation. Fixed in

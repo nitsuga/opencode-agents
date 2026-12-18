@@ -8,6 +8,30 @@ permissions:
 - action: shell
   resource: "*"
   effect: deny
+- action: shell
+  resource: "git diff"
+  effect: allow
+- action: shell
+  resource: "git diff *"
+  effect: allow
+- action: shell
+  resource: "git status"
+  effect: allow
+- action: shell
+  resource: "git status *"
+  effect: allow
+- action: shell
+  resource: "git show"
+  effect: allow
+- action: shell
+  resource: "git show *"
+  effect: allow
+- action: shell
+  resource: "git log"
+  effect: allow
+- action: shell
+  resource: "git log *"
+  effect: allow
 - action: subagent
   resource: "*"
   effect: deny
