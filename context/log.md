@@ -1,5 +1,17 @@
 # Knowledge Bundle Log
 
+## 2026-12-18
+
+* Switched the top-level default model in `config/opencode.jsonc` off the
+  free slug to `muse-ember-1.1`, and synced the present-tense
+  docs to the live Ember assignments in the `agents` map (orchestrator at
+  `max`, explore at `medium`, general at `high`, designer at `xhigh`, observer
+  at `medium`; oracle unchanged): updated the roster and assignments in
+  `context/agents.md`, the observer note in `config/AGENTS.md`, the panel
+  example in `README.md`, and the variant question in `planning/PROGRESS.md`.
+  Historical entries here and ADR 0004 were left as-is — they describe the
+  roster at the time they were written.
+
 ## 2026-11-12
 
 * Doc drift sweep after the rename and the roster consolidation. Fixed in

@@ -25,7 +25,7 @@ a working agent shows its output, and `<leader>o` returns to the orchestrator.
 ## Next
 
 1. Revisit the variant pins after a week of real use — the open question is whether
-   `designer` earns `luna#xhigh` and `observer` is fine at `luna#medium`.
+   `designer` earns `muse-ember-1.1#xhigh` and `observer` is fine at `muse-ember-1.1#medium`.
 2. Re-test a package plugin install once
    [issue #1](https://github.com/nitsuga/opencode-agents/issues/1) is resolved.
 

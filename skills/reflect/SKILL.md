@@ -69,7 +69,7 @@ For each session, analyze and produce a structured summary:
     "Create /test-ci command"
   ],
   "duration_minutes": 18,
-  "models_used": ["opencode/mimo-v2.5-free"],
+  "models_used": ["opencode-go/muse-ember-1.1"],
   "agents_used": ["orchestrator", "general", "explore"],
   "tools_used": ["Read", "Edit", "Bash"],
   "confidence": 0.85

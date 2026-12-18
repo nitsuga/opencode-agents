@@ -12,12 +12,12 @@ generated:
 
 | Agent | Mode | Model#variant | Job |
 |---|---|---|---|
-| `orchestrator` | primary | `muse-spark-1.3-contributor#high` | Read-only router: understands the request, writes briefs, reconciles results |
-| `explore` | subagent | `muse-spark-1.3-contributor#medium` | Research: code, tests, call paths inside the tree; docs, upstream, versions outside it |
-| `general` | subagent | `muse-spark-1.3-contributor#high` | Implementation: edits, test runs, mechanical follow-up |
+| `orchestrator` | primary | `muse-ember-1.1#max` | Read-only router: understands the request, writes briefs, reconciles results |
+| `explore` | subagent | `muse-ember-1.1#medium` | Research: code, tests, call paths inside the tree; docs, upstream, versions outside it |
+| `general` | subagent | `muse-ember-1.1#high` | Implementation: edits, test runs, mechanical follow-up |
 | `oracle` | subagent | `deepseek-v4.1-flash#high` | Independent review and hard reasoning |
-| `designer` | subagent | `gpt-5.6-luna#xhigh` | UI/UX implementation |
-| `observer` | subagent | `gpt-5.6-luna#medium` | Image, screenshot, PDF, and diagram analysis |
+| `designer` | subagent | `muse-ember-1.1#xhigh` | UI/UX implementation |
+| `observer` | subagent | `muse-ember-1.1#medium` | Image, screenshot, PDF, and diagram analysis |
 | `build`, `plan` | primary (native) | model default | Unused: `default_agent` is `orchestrator`, and primaries cannot be delegated to |
 
 Definitions live in [`../agents/`](../agents/); the model pins live in
@@ -25,7 +25,7 @@ Definitions live in [`../agents/`](../agents/); the model pins live in
 
 # Why these assignments
 
-- **`orchestrator` at `high`** — it never implements, so its value is routing
+- **`orchestrator` at `max`** — it never implements, so its value is routing
   judgment and brief quality. It is the most-called agent, so this is also the most
   expensive pin; `medium` is the obvious economy if briefs stay sharp.
 - **`explore` at `medium`** — it started at `low` as a file-finder. Once it absorbed
@@ -34,10 +34,10 @@ Definitions live in [`../agents/`](../agents/); the model pins live in
 - **`general` at `high`** — implementation is where silent mistakes cost the most;
   the behavioral discipline is in [`../agents/general.md`](../agents/general.md).
 - **`oracle` at `high` on a different model family** — `deepseek-v4.1-flash` gives
-  review independence from the muse-spark workers. Deliberately **not** raised to
+  review independence from the muse-ember workers. Deliberately **not** raised to
   `max`: higher rungs showed diminishing quality per token and per second.
 - **`designer` at `xhigh`** — layout, hierarchy, and interaction judgment are where
-  effort pays off, and luna offers the rung.
+  effort pays off, and muse-ember-1.1 offers the xhigh rung.
 - **`observer` at `medium`** — describing an image or a diagram is not a
   deep-reasoning task; `high` was over-provisioned.
 
@@ -47,9 +47,8 @@ Variants are **per-model ladders, not comparable levels**:
 
 | Model | Rungs |
 |---|---|
-| `muse-spark-1.3-contributor` | minimal · low · medium · high · xhigh |
+| `muse-ember-1.1` | medium · high · xhigh · max (rungs in use; full ladder not verified locally) |
 | `deepseek-v4.1-flash` | low · high · max |
-| `gpt-5.6-luna` | none · low · medium · high · xhigh · max |
 
 So `#high` means something different on each, and "same as another agent" is not a
 reason to pick a rung.

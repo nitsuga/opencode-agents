@@ -98,8 +98,8 @@ The panel header is a caret you can collapse (`ctrl+x z`, or click it):
 
 ```
 ▼ Agents                        ▶ Agents (8)
-orchestrator #high                ▶ Agents (8 · ⠹ 1 working)
-    muse-spark-1.3-contributor
+orchestrator #max                 ▶ Agents (8 · ⠹ 1 working)
+    muse-ember-1.1
 ```
 
 Collapsed it shows the agent count, and while work is in flight a live spinner
